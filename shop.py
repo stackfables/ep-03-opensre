@@ -32,8 +32,8 @@ def make_database() -> sqlite3.Connection:
 
 def find_orders(conn: sqlite3.Connection, email: str) -> list[dict]:
     """The orders placed by `email`."""
-    query = f"SELECT email, item, total FROM orders WHERE email = '{email}'"
-    rows = conn.execute(query).fetchall()
+    query = "SELECT email, item, total FROM orders WHERE email = ?"
+    rows = conn.execute(query, (email,)).fetchall()
     return [{"email": e, "item": i, "total": t} for e, i, t in rows]
 
 

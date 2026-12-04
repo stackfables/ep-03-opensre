@@ -22,6 +22,9 @@ class FindOrders(unittest.TestCase):
     def test_an_unknown_email_has_no_orders(self) -> None:
         self.assertEqual(find_orders(self.conn, "nobody@example.com"), [])
 
+    def test_an_injected_email_cannot_return_other_orders(self) -> None:
+        self.assertEqual(find_orders(self.conn, "' OR '1'='1"), [])
+
 
 if __name__ == "__main__":
     unittest.main()
